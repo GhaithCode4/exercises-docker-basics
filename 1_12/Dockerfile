@@ -3,17 +3,15 @@ FROM ubuntu:24.04
 RUN apt-get update && apt-get install -y curl
 
 RUN curl -sL https://deb.nodesource.com/setup_16.x | bash - \
- && apt-get install -y nodejs
+&& apt-get install -y nodejs
 
 WORKDIR /app
 
-COPY package*.json ./
+COPY . .
 
 RUN npm install
 
 RUN npm install -g serve
-
-COPY . .
 
 RUN npm run build
 
