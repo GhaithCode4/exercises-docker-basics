@@ -5,7 +5,7 @@ WORKDIR /app
 
 COPY 1_13 .
 
-ENV REQUEST_ORIGIN=locahost:5001
+ENV REQUEST_ORIGIN=http://localhost:5001
 
 RUN go build
 
